@@ -1,0 +1,461 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "API de Estabelecimentos",
+    "version": "1.0.0",
+    "description": "API REST demonstrativa para cadastro e gerenciamento de estabelecimentos. Equipe 09. Dados de exemplo fictícios."
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Servidor da aplicação"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Estabelecimentos"
+    }
+  ],
+  "paths": {
+    "/estabelecimentos": {
+      "get": {
+        "tags": [
+          "Estabelecimentos"
+        ],
+        "summary": "Listar todos",
+        "operationId": "listarEstabelecimentos",
+        "responses": {
+          "200": {
+            "description": "Lista de estabelecimentos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Estabelecimento"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Estabelecimentos"
+        ],
+        "summary": "Cadastrar estabelecimento",
+        "operationId": "cadastrarEstabelecimento",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Cadastro"
+              },
+              "example": {
+                "tipo_estabelecimento": "Padaria",
+                "nome": "Padaria Pão da Vila",
+                "localizacao": "Centro, Vitória da Conquista - BA",
+                "horario_funcionamento": "06:00 às 19:00",
+                "servicos_oferecidos": [
+                  "Pães",
+                  "Café da manhã"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Estabelecimento cadastrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Estabelecimento"
+                }
+              }
+            },
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Rota do recurso criado"
+              }
+            }
+          },
+          "400": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Corpo muito grande",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/estabelecimentos/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "description": "Identificador numérico do estabelecimento",
+          "schema": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "example": 1
+        }
+      ],
+      "get": {
+        "tags": [
+          "Estabelecimentos"
+        ],
+        "summary": "Consultar por ID",
+        "operationId": "consultarEstabelecimento",
+        "responses": {
+          "200": {
+            "description": "Estabelecimento encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Estabelecimento"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Estabelecimento não encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Estabelecimentos"
+        ],
+        "summary": "Atualizar todos os campos",
+        "operationId": "atualizarEstabelecimento",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Cadastro"
+              },
+              "example": {
+                "tipo_estabelecimento": "Padaria",
+                "nome": "Padaria Pão da Vila",
+                "localizacao": "Centro, Vitória da Conquista - BA",
+                "horario_funcionamento": "06:00 às 19:00",
+                "servicos_oferecidos": [
+                  "Pães",
+                  "Café da manhã"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Estabelecimento atualizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Estabelecimento"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Estabelecimento não encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Corpo muito grande",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Estabelecimentos"
+        ],
+        "summary": "Atualizar parte dos campos",
+        "operationId": "atualizarParcialmente",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AtualizacaoParcial"
+              },
+              "example": {
+                "horario_funcionamento": "07:00 às 20:00"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Estabelecimento atualizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Estabelecimento"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Estabelecimento não encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Corpo muito grande",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Estabelecimentos"
+        ],
+        "summary": "Excluir estabelecimento",
+        "operationId": "excluirEstabelecimento",
+        "responses": {
+          "204": {
+            "description": "Registro excluído, sem conteúdo"
+          },
+          "404": {
+            "description": "Estabelecimento não encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Cadastro": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "tipo_estabelecimento": {
+            "type": "string",
+            "minLength": 1,
+            "example": "Padaria"
+          },
+          "nome": {
+            "type": "string",
+            "minLength": 1,
+            "example": "Padaria Pão da Vila"
+          },
+          "localizacao": {
+            "type": "string",
+            "minLength": 1,
+            "example": "Centro, Vitória da Conquista - BA"
+          },
+          "horario_funcionamento": {
+            "type": "string",
+            "minLength": 1,
+            "example": "06:00 às 19:00"
+          },
+          "servicos_oferecidos": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "example": [
+              "Pães",
+              "Café da manhã"
+            ]
+          }
+        },
+        "required": [
+          "tipo_estabelecimento",
+          "nome",
+          "localizacao",
+          "horario_funcionamento",
+          "servicos_oferecidos"
+        ]
+      },
+      "AtualizacaoParcial": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "tipo_estabelecimento": {
+            "type": "string",
+            "minLength": 1,
+            "example": "Padaria"
+          },
+          "nome": {
+            "type": "string",
+            "minLength": 1,
+            "example": "Padaria Pão da Vila"
+          },
+          "localizacao": {
+            "type": "string",
+            "minLength": 1,
+            "example": "Centro, Vitória da Conquista - BA"
+          },
+          "horario_funcionamento": {
+            "type": "string",
+            "minLength": 1,
+            "example": "06:00 às 19:00"
+          },
+          "servicos_oferecidos": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "example": [
+              "Pães",
+              "Café da manhã"
+            ]
+          }
+        },
+        "minProperties": 1
+      },
+      "Estabelecimento": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "tipo_estabelecimento",
+          "nome",
+          "localizacao",
+          "horario_funcionamento",
+          "servicos_oferecidos"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1,
+            "readOnly": true,
+            "example": 1
+          },
+          "tipo_estabelecimento": {
+            "type": "string",
+            "minLength": 1,
+            "example": "Padaria"
+          },
+          "nome": {
+            "type": "string",
+            "minLength": 1,
+            "example": "Padaria Pão da Vila"
+          },
+          "localizacao": {
+            "type": "string",
+            "minLength": 1,
+            "example": "Centro, Vitória da Conquista - BA"
+          },
+          "horario_funcionamento": {
+            "type": "string",
+            "minLength": 1,
+            "example": "06:00 às 19:00"
+          },
+          "servicos_oferecidos": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "example": [
+              "Pães",
+              "Café da manhã"
+            ]
+          }
+        }
+      },
+      "Erro": {
+        "type": "object",
+        "required": [
+          "erro"
+        ],
+        "properties": {
+          "erro": {
+            "type": "string",
+            "example": "Estabelecimento não encontrado."
+          }
+        }
+      }
+    }
+  }
+}

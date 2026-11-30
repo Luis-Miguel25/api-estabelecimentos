@@ -1,0 +1,8 @@
+{
+  "proximoId": 4,
+  "estabelecimentos": [
+    {"id": 1, "tipo_estabelecimento": "Padaria", "nome": "Padaria Pão da Vila", "localizacao": "Centro, Vitória da Conquista - BA", "horario_funcionamento": "06:00 às 19:00", "servicos_oferecidos": ["Pães", "Café da manhã"]},
+    {"id": 2, "tipo_estabelecimento": "Restaurante", "nome": "Restaurante Sabor da Casa", "localizacao": "Candeias, Vitória da Conquista - BA", "horario_funcionamento": "11:00 às 15:00", "servicos_oferecidos": ["Almoço", "Delivery"]},
+    {"id": 3, "tipo_estabelecimento": "Açougue", "nome": "Açougue Boa Mesa", "localizacao": "Brasil, Vitória da Conquista - BA", "horario_funcionamento": "07:00 às 18:00", "servicos_oferecidos": ["Venda de carnes", "Cortes especiais"]}
+  ]
+}

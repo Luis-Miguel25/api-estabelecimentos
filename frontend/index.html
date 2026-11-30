@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Guia Comercial | Estabelecimentos</title><link rel="stylesheet" href="style.css"><script src="script.js" defer></script></head>
+<body>
+<header><div class="topo"><div><span>GUIA COMERCIAL</span><h1>Estabelecimentos</h1><p>Cadastro e consulta de comércios e serviços.</p></div><a href="/api-docs" target="_blank" rel="noopener">Documentação da API ↗</a></div></header>
+<main>
+<section class="painel"><h2 id="titulo-form">Novo estabelecimento</h2>
+<form id="formulario"><div class="campos">
+<label>Tipo de estabelecimento<input name="tipo_estabelecimento" placeholder="Ex.: Padaria" required></label>
+<label>Nome<input name="nome" placeholder="Nome do comércio" required></label>
+<label>Localização<input name="localizacao" placeholder="Bairro, cidade - UF" required></label>
+<label>Horário de funcionamento<input name="horario_funcionamento" placeholder="Ex.: 08:00 às 18:00" required></label>
+<label class="largo">Serviços oferecidos<input name="servicos_oferecidos" placeholder="Ex.: Delivery, atendimento presencial" required><small>Separe os serviços por vírgulas.</small></label>
+</div><div class="acoes"><button type="submit" id="salvar">Cadastrar</button><button type="button" id="cancelar" class="secundario" hidden>Cancelar edição</button></div></form>
+</section>
+<p id="mensagem" role="status" aria-live="polite"></p>
+<section class="painel"><div class="cabecalho-lista"><div><h2>Estabelecimentos cadastrados</h2><p id="quantidade"></p></div><button id="todos" class="secundario">Atualizar lista</button></div>
+<form id="busca" class="busca"><label for="busca-id">Buscar por ID</label><div class="acoes"><input type="number" min="1" step="1" id="busca-id" placeholder="ID" required><button type="submit">Buscar</button></div></form>
+<div id="lista" class="lista"></div></section>
+</main><footer>Equipe 09 · API de Estabelecimentos · Projeto acadêmico demonstrativo</footer>
+</body></html>
